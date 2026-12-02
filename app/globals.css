@@ -201,8 +201,6 @@ h2 { font-weight: 500; font-size: clamp(40px, 5vw, 76px); line-height: 1.12; let
 .social-icon-linkedin { --social-mark: url('/icons/linkedin.svg'); }
 .social-icon-gmail { --social-mark: url('/icons/gmail.svg'); }
 .email-row > a .social-icon { width: clamp(23px, 3vw, 38px); height: clamp(23px, 3vw, 38px); }
-.loader-solid { width: 112px; height: 112px; }
-.loader-solid canvas { display: block; width: 112px; height: 112px; }
 .scene-caption { bottom: 1%; max-width: 410px; gap: 8px 16px; }
 .scene-caption .scene-hint { display: flex; align-items: center; gap: 6px; opacity: 1; color: #ababab; font-family: var(--font-sans); font-size: 12px; letter-spacing: 0; }
 .scene-controls button { min-width: 42px; height: 42px; }
@@ -508,3 +506,62 @@ h1 { transform: none; }
   .ai-text { grid-template-columns: 1fr; gap: 18px; margin-top: 55px; padding-top: 32px; }
   .ai-text p { font-size: 16px; }
 }
+
+/* Contact: the e-mail is the primary action; the other channels are rows that echo the experience list. */
+.contact-hub { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 9%; align-items: start; padding-top: 100px; padding-bottom: 90px; }
+.contact-main h2 { margin: 0 0 54px; font-size: clamp(42px, 5.2vw, 78px); }
+.contact-main .eyebrow { margin: 0 0 14px; color: #c9c9c9; }
+.contact-email { display: inline-block; max-width: 100%; padding-bottom: 8px; border-bottom: 3px solid #f3f3f0; font-family: var(--font-display); font-size: clamp(27px, 3.5vw, 54px); line-height: 1.1; overflow-wrap: anywhere; transition: border-color .25s, color .25s; }
+.contact-email:hover { color: #222; -webkit-text-stroke: 1.5px #f3f3f0; text-shadow: 2px 2px 0 #f3f3f0; }
+.contact-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; margin-top: 34px; }
+.contact-actions .copy-email { gap: 10px; min-height: 46px; padding: 0 20px; border: 1.5px solid #f3f3f0; border-radius: 40px; background: transparent; color: #f3f3f0; font-size: 14px; font-weight: 650; box-shadow: 3px 3px 0 #f3f3f0; transition: background .2s, color .2s; }
+.contact-actions .copy-email:hover { background: #f3f3f0; color: #222; text-decoration: none; box-shadow: 3px 3px 0 #888; }
+.contact-actions .copy-email:active { translate: 2px 2px; box-shadow: none; }
+.contact-location { display: inline-flex; align-items: center; gap: 9px; color: #c9c9c9; }
+.contact-list { list-style: none; margin: 14px 0 0; padding: 0; border-top: 1px solid #797979; }
+.contact-list li { border-bottom: 1px solid #797979; }
+.contact-row { display: grid; grid-template-columns: 30px minmax(0, auto) minmax(0, 1fr) 46px; align-items: center; gap: 18px; padding: 30px 0; transition: padding .3s; }
+.contact-row .social-icon { width: 28px; height: 28px; }
+.contact-row-name { font-family: var(--font-display); font-size: clamp(26px, 2.7vw, 42px); line-height: 1.1; }
+.contact-row-detail { justify-self: end; color: #cecece; font-size: 13px; text-align: right; overflow-wrap: anywhere; }
+.contact-row-arrow { display: grid; place-items: center; width: 46px; height: 46px; border: 2px solid #eee; border-radius: 50%; color: #eee; transition: background .3s, color .3s, box-shadow .3s; }
+.contact-row:hover, .contact-row:focus-visible { padding-left: 10px; }
+.contact-row:hover .contact-row-arrow, .contact-row:focus-visible .contact-row-arrow { background: #f3f3f0; color: #222; box-shadow: 3px 3px 0 #888; }
+.contact-row:focus-visible { outline-offset: 4px; }
+@media (max-width: 1050px) {
+  .contact-hub { grid-template-columns: 1fr; gap: 54px; }
+  .contact-list { margin-top: 0; }
+}
+@media (max-width: 760px) {
+  .contact-hub { padding-top: 70px; padding-bottom: 60px; gap: 44px; }
+  .contact-main h2 { margin-bottom: 36px; }
+  .contact-row { grid-template-columns: 24px minmax(0, 1fr) 36px; gap: 6px 14px; padding: 22px 0; }
+  .contact-row .social-icon { width: 22px; height: 22px; }
+  .contact-row-detail { grid-column: 2; grid-row: 2; justify-self: start; text-align: left; font-size: 12px; }
+  .contact-row-arrow { grid-column: 3; grid-row: 1 / 3; width: 36px; height: 36px; }
+  .contact-row:hover, .contact-row:focus-visible { padding-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .contact-row:hover, .contact-row:focus-visible { padding-left: 0; } }
+
+/* Section dividers: the dark sections are film frames, with a row of sprocket holes above and below. */
+.work, .contact {
+  --film-hole: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='13'%3E%3Crect x='7.5' width='15' height='13' rx='3.5' fill='%23f3f3f0'/%3E%3C/svg%3E");
+  border-block: 44px solid transparent;
+  background-color: #222;
+  background-origin: border-box;
+  background-repeat: repeat-x, repeat-x, no-repeat, no-repeat;
+  background-size: 30px 13px, 30px 13px, 100% 2px, 100% 2px;
+  background-image: var(--film-hole), var(--film-hole), linear-gradient(#f3f3f0, #f3f3f0), linear-gradient(#f3f3f0, #f3f3f0);
+  background-position: calc(50% + var(--film, 0px)) 14px, calc(50% + var(--film, 0px)) calc(100% - 14px), 0 41px, 0 calc(100% - 41px);
+}
+.work::before { content: none; }
+@media (max-width: 760px) {
+  .work, .contact { border-block-width: 36px; background-size: 24px 10px, 24px 10px, 100% 2px, 100% 2px; background-position: calc(50% + var(--film, 0px)) 12px, calc(50% + var(--film, 0px)) calc(100% - 12px), 0 33px, 0 calc(100% - 33px); }
+}
+
+/* Career steps inside one company: a short timeline that shows the progression. */
+.career-steps { list-style: none; margin: 4px 0 22px; padding: 0 0 0 20px; border-left: 2px solid #f3f3f0; display: grid; gap: 14px; }
+.career-steps li { position: relative; display: grid; gap: 3px; font-size: 16px; font-weight: 650; color: #f3f3f0; }
+.career-steps li::before { content: ''; position: absolute; left: -27px; top: 5px; width: 12px; height: 12px; border: 2px solid #f3f3f0; border-radius: 50%; background: #222; }
+.career-steps li:first-child::before { background: #f3f3f0; }
+.career-steps .mono { color: #cecece; font-weight: 400; }

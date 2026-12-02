@@ -1,7 +1,7 @@
 {
   "pt": {
-    "metaTitle": "João Victor Fonseca | Portfólio profissional",
-    "document": "PORTFÓLIO PROFISSIONAL",
+    "metaTitle": "João Victor Fonseca | Currículo",
+    "document": "CURRÍCULO",
     "edition": "2026 / PT",
     "nameFirst": "João Victor",
     "nameLast": "Fonseca",
@@ -19,17 +19,22 @@
       },
       {
         "company": "X-Brain Desenvolvimento de Sistemas",
-        "role": "Desenvolvedor Front-end Junior",
-        "date": "ABR 2025 - FEV 2026",
-        "description": "Desenvolvimento do front-end do sistema de vendas da Claro. Tradução de requisitos em interfaces responsivas e usáveis, com participação em entregas iterativas, revisões de código e manutenção de fluxos do produto.",
-        "stack": "React / JavaScript / Redux / CSS"
-      },
-      {
-        "company": "X-Brain Desenvolvimento de Sistemas",
-        "role": "Estagiário de Desenvolvimento Web",
-        "date": "AGO 2024 - MAR 2025",
-        "description": "Apoio ao front-end do sistema de vendas da Claro. Participação na rotina de projetos e revisões de código, com aprendizado aplicado junto ao time de desenvolvimento.",
-        "stack": "React / JavaScript / Redux"
+        "date": "AGO 2024 - FEV 2026",
+        "note": "Efetivado de estagiário a desenvolvedor júnior após 8 meses.",
+        "roles": [
+          {
+            "role": "Desenvolvedor Front-end Junior",
+            "date": "ABR 2025 - FEV 2026",
+            "description": "Desenvolvimento do front-end do sistema de vendas da Claro. Tradução de requisitos em interfaces responsivas e usáveis, com participação em entregas iterativas, revisões de código e manutenção de fluxos do produto.",
+            "stack": "React / JavaScript / Redux / CSS"
+          },
+          {
+            "role": "Estagiário de Desenvolvimento Web",
+            "date": "AGO 2024 - MAR 2025",
+            "description": "Apoio ao front-end do sistema de vendas da Claro. Participação na rotina de projetos e revisões de código, com aprendizado aplicado junto ao time de desenvolvimento.",
+            "stack": "React / JavaScript / Redux"
+          }
+        ]
       }
     ],
     "profile": "Competências",
@@ -59,7 +64,7 @@
     "education": "Formação",
     "degree": "Análise e Desenvolvimento de Sistemas",
     "university": "Universidade Positivo",
-    "universityLocation": "Londrina, PR",
+    "universityLocation": "Londrina, PR · Concluído em 2025",
     "highSchool": "Ensino Médio",
     "highSchoolName": "Universidade de Taubaté",
     "highSchoolLocation": "Taubaté, SP",
@@ -90,8 +95,8 @@
     "ai": "Claude Code / Maestri / CodeRabbit / Snyk / MCP · Time multiagente do planejamento ao release."
   },
   "en": {
-    "metaTitle": "João Victor Fonseca | Professional portfolio",
-    "document": "PROFESSIONAL PORTFOLIO",
+    "metaTitle": "João Victor Fonseca | CV",
+    "document": "CV",
     "edition": "2026 / EN",
     "nameFirst": "João Victor",
     "nameLast": "Fonseca",
@@ -109,17 +114,22 @@
       },
       {
         "company": "X-Brain Desenvolvimento de Sistemas",
-        "role": "Junior Front-end Developer",
-        "date": "APR 2025 - FEB 2026",
-        "description": "Front-end development for Claro's sales platform. Translating requirements into responsive, usable interfaces and contributing to iterative releases, code reviews and the maintenance of product workflows.",
-        "stack": "React / JavaScript / Redux / CSS"
-      },
-      {
-        "company": "X-Brain Desenvolvimento de Sistemas",
-        "role": "Web Development Intern",
-        "date": "AUG 2024 - MAR 2025",
-        "description": "Supporting the front-end of Claro's sales platform. Taking part in day-to-day project work and code reviews, with practical learning alongside the development team.",
-        "stack": "React / JavaScript / Redux"
+        "date": "AUG 2024 - FEB 2026",
+        "note": "Hired from intern to junior developer after 8 months.",
+        "roles": [
+          {
+            "role": "Junior Front-end Developer",
+            "date": "APR 2025 - FEB 2026",
+            "description": "Front-end development for Claro's sales platform. Translating requirements into responsive, usable interfaces and contributing to iterative releases, code reviews and the maintenance of product workflows.",
+            "stack": "React / JavaScript / Redux / CSS"
+          },
+          {
+            "role": "Web Development Intern",
+            "date": "AUG 2024 - MAR 2025",
+            "description": "Supporting the front-end of Claro's sales platform. Taking part in day-to-day project work and code reviews, with practical learning alongside the development team.",
+            "stack": "React / JavaScript / Redux"
+          }
+        ]
       }
     ],
     "profile": "Skills",
@@ -149,7 +159,7 @@
     "education": "Education",
     "degree": "Systems Analysis and Development",
     "university": "Universidade Positivo",
-    "universityLocation": "Londrina, Brazil",
+    "universityLocation": "Londrina, Brazil · Completed in 2025",
     "highSchool": "High School",
     "highSchoolName": "Universidade de Taubaté",
     "highSchoolLocation": "Taubaté, Brazil",

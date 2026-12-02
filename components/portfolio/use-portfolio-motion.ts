@@ -43,7 +43,10 @@ export function usePortfolioMotion({ rootRef, enabled, language }: { rootRef: Re
         }
 
         gsap.to('.hero-glow', { yPercent: 30, scale: 1.25, opacity: .1, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 1 } });
-        gsap.fromTo('.work', { '--seam': '0%' }, { '--seam': '100%', ease: 'none', scrollTrigger: { trigger: '.work', start: 'top 95%', end: 'top 25%', scrub: .5 } });
+        /* The film-strip dividers advance a few frames while their section crosses the screen. */
+        gsap.utils.toArray<HTMLElement>('.work, .contact').forEach((element) => {
+          gsap.fromTo(element, { '--film': '0px' }, { '--film': '-196px', ease: 'none', scrollTrigger: { trigger: element, start: 'top bottom', end: 'bottom top', scrub: .6 } });
+        });
 
         gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((element) => {
           gsap.from(element, { y: 36, opacity: 0, duration: .8, ease: 'power3.out', scrollTrigger: { trigger: element, start: 'top 92%', once: true }, clearProps: 'all' });
@@ -68,29 +71,8 @@ export function usePortfolioMotion({ rootRef, enabled, language }: { rootRef: Re
         gsap.fromTo('.art-code > span:first-child', { xPercent: -6 }, { xPercent: 3, ease: 'none', scrollTrigger: { trigger: '.about-grid', start: 'top bottom', end: 'bottom top', scrub: 1 } });
         gsap.fromTo('.art-code > span:last-child', { xPercent: 5 }, { xPercent: -2, ease: 'none', scrollTrigger: { trigger: '.about-grid', start: 'top bottom', end: 'bottom top', scrub: 1 } });
         gsap.from('.skill-group', { y: 30, opacity: 0, stagger: .13, duration: .8, scrollTrigger: { trigger: '.skills', start: 'top 88%', once: true }, clearProps: 'all' });
-        gsap.from('.contact-card', { y: 32, opacity: 0, stagger: .08, duration: .7, ease: 'power3.out', scrollTrigger: { trigger: '.contact-cards', start: 'top 96%', once: true }, clearProps: 'all' });
 
         if (pointer) {
-          root.querySelectorAll<HTMLElement>('.contact-card').forEach((element) => {
-            const icon = element.querySelector('.contact-card-icon');
-            const bounce = gsap.timeline({ paused: true })
-              .to(icon, { y: -6, duration: .2, ease: 'power2.out' })
-              .to(icon, { y: 0, duration: .35, ease: 'power2.inOut' });
-            const settle = gsap.to(icon, { paused: true, scaleX: 1, scaleY: 1, y: 0, rotation: 0, duration: .45, ease: 'back.out(1.4)' });
-            const onEnter = () => { settle.pause(); bounce.invalidate().restart(); };
-            const onLeave = () => { bounce.pause(); settle.invalidate().restart(); };
-
-            element.addEventListener('pointerenter', onEnter);
-            element.addEventListener('pointerleave', onLeave);
-            element.addEventListener('focus', onEnter);
-            element.addEventListener('blur', onLeave);
-            removeListeners.push(() => {
-              element.removeEventListener('pointerenter', onEnter);
-              element.removeEventListener('pointerleave', onLeave);
-              element.removeEventListener('focus', onEnter);
-              element.removeEventListener('blur', onLeave);
-            });
-          });
           root.querySelectorAll<HTMLElement>('[data-magnetic]').forEach((element) => {
             const moveX = gsap.quickTo(element, 'x', { duration: .45, ease: 'power3.out' });
             const moveY = gsap.quickTo(element, 'y', { duration: .45, ease: 'power3.out' });

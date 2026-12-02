@@ -14,6 +14,9 @@ export function LanguageSwitcher() {
 
       if (saved === 'pt-BR' || saved === 'en') {
         void i18n.changeLanguage(saved);
+      } else if (!navigator.language.toLowerCase().startsWith('pt')) {
+        /* First visit from a non-Portuguese browser: start in English, without saving the guess. */
+        void i18n.changeLanguage('en');
       }
     } catch {
       // Language switching remains available when storage is blocked.

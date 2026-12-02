@@ -11,8 +11,8 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://jotafon.github.io'),
   alternates: { canonical: '/' },
   authors: [{ name: pt.brand.name, url: 'https://github.com/JotaFon' }],
-  openGraph: { type: 'profile', url: '/', siteName: pt.brand.name, title: pt.meta.title, description: pt.meta.description, locale: 'pt_BR', alternateLocale: 'en_US', images: [{ url: '/icon.png', width: 1254, height: 1254, alt: pt.brand.name }] },
-  twitter: { card: 'summary', title: pt.meta.title, description: pt.meta.description, images: ['/icon.png'] },
+  openGraph: { type: 'profile', url: '/', siteName: pt.brand.name, title: pt.meta.title, description: pt.meta.description, locale: 'pt_BR', alternateLocale: 'en_US', images: [{ url: '/og.png', width: 1200, height: 630, alt: pt.meta.title }] },
+  twitter: { card: 'summary_large_image', title: pt.meta.title, description: pt.meta.description, images: ['/og.png'] },
   icons: { icon: '/favicon.png', shortcut: '/favicon.png' },
 };
 

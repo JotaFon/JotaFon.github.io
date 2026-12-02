@@ -35,7 +35,8 @@ python3 -m http.server 4173 --directory dist/client
 - Bloco `#ai` em `app/page.tsx` (textos em `ai` nos arquivos de locale): texto curto sobre o uso de agentes de IA no desenvolvimento.
 - `app/layout.tsx`: metadados da página, incluindo Open Graph para compartilhamento.
 - `app/globals.css`: identidade visual e layouts responsivos.
-- `public/joao-victor-fonseca-portfolio.pdf` e `-en.pdf`: versões em PDF para download, geradas por `scripts/pdf/build.py` a partir de `scripts/pdf/content.json`.
+- `public/joao-victor-fonseca-portfolio.pdf` e `-en.pdf`: currículo em PDF, gerado por `scripts/pdf/build.py` a partir de `scripts/pdf/content.json`. O endereço do arquivo foi mantido; o nome sugerido no download é `joao-victor-fonseca-curriculo.pdf` (ou `-cv.pdf` em inglês).
+- `components/portfolio/language-switcher.tsx`: na primeira visita, navegadores que não estão em português começam em inglês. A escolha manual fica salva e tem prioridade.
 
 A renderização usa o backend WebGL 2 do WebGPURenderer para executar os materiais TSL. A cena carrega sob demanda, limita a densidade de pixels, suspende a renderização fora da tela e respeita movimento reduzido. A navegação usa rolagem nativa. Sem suporte gráfico, todo o conteúdo profissional permanece acessível.
 
@@ -53,12 +54,13 @@ Os cursores de luva são do conjunto [Hand Mickey Mouse, por NaLexnu](http://www
 
 As animações de entrada são escalonadas e sem efeitos elásticos. A reação do personagem ao arraste é sutil e se soma à animação original. O modo de movimento reduzido desativa esses efeitos.
 
-## PDF
+## Currículo em PDF e imagem de compartilhamento
 
-Os PDFs usam `reportlab` (Python) e as fontes instaladas em `node_modules`:
+O currículo usa `reportlab` e a imagem de compartilhamento (`public/og.png`, 1200x630) usa `pillow`, ambos com as fontes instaladas em `node_modules`:
 
 ```sh
-python3 -m venv .venv && .venv/bin/pip install reportlab
+python3 -m venv .venv && .venv/bin/pip install reportlab pillow
+.venv/bin/python scripts/og/build.py
 .venv/bin/python scripts/pdf/build.py
 cp output/pdf/joao-victor-fonseca-portfolio-pt.pdf public/joao-victor-fonseca-portfolio.pdf
 cp output/pdf/joao-victor-fonseca-portfolio-en.pdf public/joao-victor-fonseca-portfolio-en.pdf

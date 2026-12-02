@@ -160,18 +160,28 @@ class Portfolio:
         self.text(self.t('location'), MARGIN, max(278, bottom + 9), font='Mono', size=8.1)
         self.line(313, color=INK)
         self.text(self.t('experience'), MARGIN, 331, font='Display', size=24)
+        top = 380
         for index, job in enumerate(self.t('jobs')):
-            top = [380, 520, 660][index]
-            company, role, date, description, stack = (job[key] for key in ('company', 'role', 'date', 'description', 'stack'))
-
-            self.text(company, MARGIN, top, font='BodyBold', size=12.5)
-            self.text(date, WIDTH-MARGIN, top+2, font='Mono', size=7.7, right=True)
-            self.text(role, MARGIN, top+22, size=10.6, color=MUTED)
-            bottom = self.paragraph(description, MARGIN, top+45, COLUMN, size=10.5, leading=15)
-
-            self.text(stack, MARGIN, bottom+10, font='Mono', size=7.6, color=MUTED)
-            if index < 2:
-                self.line(top+124)
+            self.text(job['company'], MARGIN, top, font='BodyBold', size=12.5)
+            self.text(job['date'], WIDTH-MARGIN, top+2, font='Mono', size=7.7, right=True)
+            if 'roles' in job:
+                # One company, several roles: the note states the progression and each role keeps its own dates.
+                self.text(job['note'], MARGIN, top+22, size=10.6, color=MUTED)
+                bottom = top + 34
+                for role in job['roles']:
+                    self.text(role['role'], MARGIN, bottom+18, font='BodyBold', size=10.6)
+                    self.text(role['date'], WIDTH-MARGIN, bottom+20, font='Mono', size=7.7, right=True)
+                    bottom = self.paragraph(role['description'], MARGIN, bottom+39, COLUMN, size=10.5, leading=15)
+                    self.text(role['stack'], MARGIN, bottom+9, font='Mono', size=7.6, color=MUTED)
+                    bottom += 18
+            else:
+                self.text(job['role'], MARGIN, top+22, size=10.6, color=MUTED)
+                bottom = self.paragraph(job['description'], MARGIN, top+45, COLUMN, size=10.5, leading=15)
+                self.text(job['stack'], MARGIN, bottom+10, font='Mono', size=7.6, color=MUTED)
+                bottom += 18
+            if index < len(self.t('jobs')) - 1:
+                self.line(bottom+16)
+            top = bottom + 32
 
         self.footer(1)
         pdf.showPage()
@@ -240,7 +250,8 @@ class Portfolio:
         print(self.path)
 
 
-OUTPUT.mkdir(parents=True, exist_ok=True)
-register_fonts()
-for locale in CONTENT:
-    Portfolio(locale).build()
+if __name__ == '__main__':
+    OUTPUT.mkdir(parents=True, exist_ok=True)
+    register_fonts()
+    for locale in CONTENT:
+        Portfolio(locale).build()
