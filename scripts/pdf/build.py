@@ -155,11 +155,11 @@ class Portfolio:
         self.text(self.t('nameFirst'), MARGIN-2, 75, font='Display', size=49)
         self.text(self.t('nameLast'), MARGIN-2, 123, font='Display', size=49)
         self.text(self.t('role'), MARGIN, 183, font='BodyBold', size=14)
-        self.paragraph(self.t('summary'), MARGIN, 217, COLUMN, size=11, leading=16.2)
-        self.text(self.t('location'), MARGIN, 278, font='Mono', size=8.1)
-        self.text(self.t('availability'), WIDTH-MARGIN, 278, font='Mono', size=8.1, right=True)
-        self.line(307, color=INK)
-        self.text(self.t('experience'), MARGIN, 327, font='Display', size=24)
+        bottom = self.paragraph(self.t('summary'), MARGIN, 217, COLUMN, size=11, leading=16.2)
+
+        self.text(self.t('location'), MARGIN, max(278, bottom + 9), font='Mono', size=8.1)
+        self.line(313, color=INK)
+        self.text(self.t('experience'), MARGIN, 331, font='Display', size=24)
         for index, job in enumerate(self.t('jobs')):
             top = [380, 520, 660][index]
             company, role, date, description, stack = (job[key] for key in ('company', 'role', 'date', 'description', 'stack'))
@@ -193,32 +193,34 @@ class Portfolio:
             self.box(x, 204, card_width, 115, fill=PALE, radius=11, stroke=RULE, thickness=.7)
             self.text(title, x+14, 219, font='BodyBold', size=12)
             self.paragraph(items, x+14, 246, card_width-28, size=10.2, leading=15.5)
-        self.text(self.t('creativeLabel'), MARGIN, 337, font='Mono', size=7.8)
-        self.paragraph(self.t('creative'), MARGIN, 354, COLUMN, size=10.1, color=MUTED)
-        self.line(389, color=INK)
+        self.text(self.t('aiLabel'), MARGIN, 333, font='Mono', size=7.8)
+        self.paragraph(self.t('ai'), MARGIN, 348, COLUMN, size=10.1, color=MUTED)
+        self.text(self.t('creativeLabel'), MARGIN, 378, font='Mono', size=7.8)
+        self.paragraph(self.t('creative'), MARGIN, 393, COLUMN, size=10.1, color=MUTED)
+        self.line(427, color=INK)
         right_x = 330
 
-        self.text(self.t('background'), MARGIN, 409, font='BodyBold', size=14)
-        self.text(self.t('teachingRole'), MARGIN, 441, font='BodyBold', size=10.6)
-        self.text(self.t('teachingSchool'), MARGIN, 459, size=10, color=MUTED)
-        self.text(self.t('teachingDate'), MARGIN, 480, font='Mono', size=7.7, color=MUTED)
-        self.paragraph(self.t('teachingDescription'), MARGIN, 504, 244, size=10.1, leading=15.2)
-        self.text(self.t('education'), right_x, 409, font='BodyBold', size=14)
-        bottom = self.paragraph(self.t('degree'), right_x, 442, 210, size=10.6, leading=14.3, font='BodyBold')
+        self.text(self.t('background'), MARGIN, 445, font='BodyBold', size=14)
+        self.text(self.t('teachingRole'), MARGIN, 477, font='BodyBold', size=10.6)
+        self.text(self.t('teachingSchool'), MARGIN, 495, size=10, color=MUTED)
+        self.text(self.t('teachingDate'), MARGIN, 516, font='Mono', size=7.7, color=MUTED)
+        self.paragraph(self.t('teachingDescription'), MARGIN, 540, 244, size=10.1, leading=15.2)
+        self.text(self.t('education'), right_x, 445, font='BodyBold', size=14)
+        bottom = self.paragraph(self.t('degree'), right_x, 478, 210, size=10.6, leading=14.3, font='BodyBold')
 
         self.text(self.t('university'), right_x, bottom+8, size=10)
         self.text(self.t('universityLocation'), right_x, bottom+24, size=9, color=MUTED)
-        self.text(self.t('highSchool'), right_x, 525, font='BodyBold', size=10.6)
-        self.text(self.t('highSchoolName'), right_x, 544, size=10)
-        self.text(self.t('highSchoolLocation'), right_x, 560, size=9, color=MUTED)
-        self.line(603)
-        self.text(self.t('languages'), MARGIN, 622, font='BodyBold', size=12)
+        self.text(self.t('highSchool'), right_x, 554, font='BodyBold', size=10.6)
+        self.text(self.t('highSchoolName'), right_x, 573, size=10)
+        self.text(self.t('highSchoolLocation'), right_x, 589, size=9, color=MUTED)
+        self.line(618)
+        self.text(self.t('languages'), MARGIN, 634, font='BodyBold', size=12)
         for index, language in enumerate(self.t('languageList')):
             name, level = (language[key] for key in ('name', 'level'))
             x = 188 + index * 124
 
-            self.text(name, x, 621, size=10.2)
-            self.text(level, x, 640, font='Mono', size=8, color=MUTED)
+            self.text(name, x, 633, size=10.2)
+            self.text(level, x, 652, font='Mono', size=8, color=MUTED)
         self.box(MARGIN, 684, COLUMN, 91, fill=colors.white, radius=12)
         for index, (label, display, url) in enumerate(CONTACTS):
             column, row = index % 3, index // 3

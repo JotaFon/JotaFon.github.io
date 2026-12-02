@@ -8,6 +8,11 @@ import './globals.css';
 export const metadata: Metadata = {
   title: pt.meta.title,
   description: pt.meta.description,
+  metadataBase: new URL('https://jotafon.github.io'),
+  alternates: { canonical: '/' },
+  authors: [{ name: pt.brand.name, url: 'https://github.com/JotaFon' }],
+  openGraph: { type: 'profile', url: '/', siteName: pt.brand.name, title: pt.meta.title, description: pt.meta.description, locale: 'pt_BR', alternateLocale: 'en_US', images: [{ url: '/icon.png', width: 1254, height: 1254, alt: pt.brand.name }] },
+  twitter: { card: 'summary', title: pt.meta.title, description: pt.meta.description, images: ['/icon.png'] },
   icons: { icon: '/favicon.png', shortcut: '/favicon.png' },
 };
 

@@ -187,12 +187,16 @@ export function PageLoader({ sceneSettled, contentRef, onComplete }: PageLoaderP
       },
     });
 
+    /* Animation frames stop in background tabs, so the exit also has a timer that always fires. */
+    let exitTimer: ReturnType<typeof setTimeout> | undefined;
+
     if (complete) {
       sequence.to('.loader-center', { opacity: 0, y: reduced ? 0 : -12, duration: reduced ? .05 : .3 }, '+=.12');
       sequence.to(overlayRef.current, { opacity: 0, duration: reduced ? .05 : .55, ease: 'power2.inOut', onComplete });
+      exitTimer = setTimeout(onComplete, 1800);
     }
 
-    return () => { sequence.kill(); };
+    return () => { clearTimeout(exitTimer); sequence.kill(); };
   }, [target, complete, onComplete, t]);
 
   function skipLoading() {

@@ -6,9 +6,8 @@
     "nameFirst": "João Victor",
     "nameLast": "Fonseca",
     "role": "Desenvolvedor Full Stack",
-    "summary": "Desenvolvedor com atuação em front-end, back-end e mobile, construindo produtos digitais claros e fáceis de manter. Minha base em pintura digital contribui para um olhar atento à composição, à hierarquia e aos detalhes de cada interface.",
+    "summary": "Desenvolvedor Full Stack com atuação em front-end, back-end e mobile. Experiência em gestão de frotas e em sistemas de vendas para telecom, com TypeScript, React, AdonisJS, PostgreSQL e React Native. Opero um time de agentes de IA (Claude Code no Maestri) que cobre planejamento, implementação, code review, QA e release.",
     "location": "Londrina, PR, Brasil",
-    "availability": "Aberto a oportunidades remotas",
     "experience": "Experiência profissional",
     "jobs": [
       {
@@ -34,20 +33,29 @@
       }
     ],
     "profile": "Competências",
-    "profileIntro": "Uma formação visual que complementa a prática em desenvolvimento de software.",
+    "profileIntro": "Tecnologias com as quais trabalho, organizadas por área de atuação.",
     "skills": "Competências técnicas",
     "skillGroups": [
-      {"title": "Front-end", "items": "JavaScript / TypeScript / React / Next.js / Redux / Vite / HTML5 / CSS3"},
-      {"title": "Back-end", "items": "Node.js / AdonisJS / Nest.js / PostgreSQL"},
-      {"title": "Mobile", "items": "React Native / Flutter"}
+      {
+        "title": "Front-end",
+        "items": "JavaScript / TypeScript / React / Next.js / Redux / Vite / HTML5 / CSS3"
+      },
+      {
+        "title": "Back-end",
+        "items": "Node.js / AdonisJS / Nest.js / PostgreSQL"
+      },
+      {
+        "title": "Mobile",
+        "items": "React Native / Flutter"
+      }
     ],
-    "creativeLabel": "DESENVOLVIMENTO CRIATIVO",
-    "creative": "Three.js / WebGL / GSAP / TSL · Aplicados neste portfólio web.",
-    "background": "Experiência criativa",
+    "creativeLabel": "OUTRAS TECNOLOGIAS",
+    "creative": "Three.js / WebGL / GSAP · Utilizadas no portfólio web.",
+    "background": "Experiência anterior",
     "teachingRole": "Professor de Pintura Digital",
     "teachingSchool": "Escola Imago · Taubaté, SP",
     "teachingDate": "FEV 2021 - NOV 2021",
-    "teachingDescription": "Ensino de fundamentos visuais e processo criativo. Experiência em didática, feedback e comunicação, que segue influenciando meu cuidado com interfaces e hierarquia visual.",
+    "teachingDescription": "Ensino de pintura digital. Experiência em didática, feedback e comunicação, aplicada hoje ao trabalho em equipe.",
     "education": "Formação",
     "degree": "Análise e Desenvolvimento de Sistemas",
     "university": "Universidade Positivo",
@@ -56,7 +64,20 @@
     "highSchoolName": "Universidade de Taubaté",
     "highSchoolLocation": "Taubaté, SP",
     "languages": "Idiomas",
-    "languageList": [{"name":"Português", "level":"Nativo"}, {"name":"Inglês", "level":"B2"}, {"name":"Alemão", "level":"A2"}],
+    "languageList": [
+      {
+        "name": "Português",
+        "level": "Nativo"
+      },
+      {
+        "name": "Inglês",
+        "level": "B2"
+      },
+      {
+        "name": "Alemão",
+        "level": "A2"
+      }
+    ],
     "contact": "Contato",
     "emailLabel": "E-MAIL",
     "phoneLabel": "WHATSAPP",
@@ -64,7 +85,9 @@
     "linkedinLabel": "LINKEDIN",
     "siteLabel": "SITE",
     "contactNote": "Links clicáveis",
-    "footer": "DESENVOLVIMENTO / EXPRESSÃO"
+    "footer": "DESENVOLVEDOR FULL STACK",
+    "aiLabel": "IA E AGENTES",
+    "ai": "Claude Code / Maestri / CodeRabbit / Snyk / MCP · Time multiagente do planejamento ao release."
   },
   "en": {
     "metaTitle": "João Victor Fonseca | Professional portfolio",
@@ -73,9 +96,8 @@
     "nameFirst": "João Victor",
     "nameLast": "Fonseca",
     "role": "Full Stack Developer",
-    "summary": "Developer working across front-end, back-end and mobile, building clear, maintainable digital products. My background in digital painting brings attention to composition, hierarchy and the details that shape each interface.",
+    "summary": "Full Stack Developer working across front-end, back-end and mobile. Experience with fleet management and telecom sales platforms, using TypeScript, React, AdonisJS, PostgreSQL and React Native. I run a team of AI agents (Claude Code on Maestri) covering planning, implementation, code review, QA and release.",
     "location": "Londrina, Brazil",
-    "availability": "Open to remote opportunities",
     "experience": "Professional experience",
     "jobs": [
       {
@@ -101,20 +123,29 @@
       }
     ],
     "profile": "Skills",
-    "profileIntro": "A visual background that complements hands-on software development.",
+    "profileIntro": "Technologies I work with, organized by area of practice.",
     "skills": "Technical skills",
     "skillGroups": [
-      {"title": "Front-end", "items": "JavaScript / TypeScript / React / Next.js / Redux / Vite / HTML5 / CSS3"},
-      {"title": "Back-end", "items": "Node.js / AdonisJS / Nest.js / PostgreSQL"},
-      {"title": "Mobile", "items": "React Native / Flutter"}
+      {
+        "title": "Front-end",
+        "items": "JavaScript / TypeScript / React / Next.js / Redux / Vite / HTML5 / CSS3"
+      },
+      {
+        "title": "Back-end",
+        "items": "Node.js / AdonisJS / Nest.js / PostgreSQL"
+      },
+      {
+        "title": "Mobile",
+        "items": "React Native / Flutter"
+      }
     ],
-    "creativeLabel": "CREATIVE DEVELOPMENT",
-    "creative": "Three.js / WebGL / GSAP / TSL · Used in this web portfolio.",
-    "background": "Creative experience",
+    "creativeLabel": "OTHER TECHNOLOGIES",
+    "creative": "Three.js / WebGL / GSAP · Used in the web portfolio.",
+    "background": "Previous experience",
     "teachingRole": "Digital Painting Teacher",
     "teachingSchool": "Escola Imago · Taubaté, Brazil",
     "teachingDate": "FEB 2021 - NOV 2021",
-    "teachingDescription": "Teaching visual fundamentals and the creative process. Experience in teaching, feedback and communication continues to inform my attention to interfaces and visual hierarchy.",
+    "teachingDescription": "Teaching digital painting. Experience in teaching, feedback and communication, applied today to teamwork.",
     "education": "Education",
     "degree": "Systems Analysis and Development",
     "university": "Universidade Positivo",
@@ -123,7 +154,20 @@
     "highSchoolName": "Universidade de Taubaté",
     "highSchoolLocation": "Taubaté, Brazil",
     "languages": "Languages",
-    "languageList": [{"name":"Portuguese", "level":"Native"}, {"name":"English", "level":"B2"}, {"name":"German", "level":"A2"}],
+    "languageList": [
+      {
+        "name": "Portuguese",
+        "level": "Native"
+      },
+      {
+        "name": "English",
+        "level": "B2"
+      },
+      {
+        "name": "German",
+        "level": "A2"
+      }
+    ],
     "contact": "Contact",
     "emailLabel": "EMAIL",
     "phoneLabel": "WHATSAPP",
@@ -131,6 +175,8 @@
     "linkedinLabel": "LINKEDIN",
     "siteLabel": "WEBSITE",
     "contactNote": "Clickable links",
-    "footer": "DEVELOPMENT / EXPRESSION"
+    "footer": "FULL STACK DEVELOPER",
+    "aiLabel": "AI AND AGENTS",
+    "ai": "Claude Code / Maestri / CodeRabbit / Snyk / MCP · Multi-agent team from planning to release."
   }
 }

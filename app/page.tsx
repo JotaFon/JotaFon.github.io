@@ -26,6 +26,7 @@ function Portfolio() {
   const onLoadingComplete = useCallback(() => setLoading(false), []);
   const items = t('work.items', { returnObjects: true }) as WorkItem[];
   const groups = t('about.groups', { returnObjects: true }) as SkillGroup[];
+  const year = new Date().getFullYear();
 
   usePortfolioMotion({ rootRef, enabled: !loading, language: resolvedLanguage });
 
@@ -90,9 +91,9 @@ function Portfolio() {
       <main id="main" tabIndex={-1}>
         <section className="hero" id="home">
           <div className="hero-glow" aria-hidden="true" />
-          <div className="hero-top mono"><span><i className="status-dot" />{t('hero.availability')}</span><span>{t('hero.location')}</span></div>
-          <div className="hero-main"><div className="hero-copy"><p className="eyebrow">{t('hero.eyebrow')}</p><h1><span>{t('hero.line1')}</span><span>{t('hero.line2')}</span><span className="accent">{t('hero.line3')}</span></h1></div><div className="hero-summary"><p>{t('hero.intro')}</p><a className="round-link" href="#work">{t('hero.cta')}<span data-magnetic><ArrowDown size={20} /></span></a></div><Sculpture onSettled={onSceneSettled}/></div>
-          <div className="hero-bottom mono"><span>{t('hero.edition')}</span></div>
+          <div className="hero-top mono"><span className="hero-location"><i className="status-dot" />{t('hero.location')}</span></div>
+          <div className="hero-main"><div className="hero-copy"><p className="eyebrow">{t('hero.eyebrow')}</p><h1><span>{t('hero.line1')}</span><span className="accent">{t('hero.line2')}</span></h1></div><div className="hero-summary"><p>{t('hero.intro')}</p><a className="round-link" href="#work">{t('hero.cta')}<span data-magnetic><ArrowDown size={20} /></span></a></div><Sculpture onSettled={onSceneSettled}/></div>
+          <div className="hero-bottom mono"><span suppressHydrationWarning>{t('hero.edition', { year })}</span></div>
         </section>
         <section id="work" className="section work">
           <div className="section-heading"><div><h2 data-heading>{t('work.title')}</h2><p className="section-intro">{t('work.intro')}</p></div><ArrowDown className="heading-arrow" size={42} strokeWidth={1}/></div>
@@ -111,12 +112,16 @@ function Portfolio() {
         </section>
         <section id="about" className="section about">
           <div className="about-heading"><h2 data-heading>{t('about.title1')}<br /><span className="accent">{t('about.title2')}</span></h2></div>
-          <div className="about-grid"><div className="about-art" data-reveal><div className="art-code" aria-hidden="true"><span>{t('about.art')}</span><span className="art-x">×</span><span>{t('about.code')}</span></div><p className="mono">{t('about.connection')}</p><div className="stat-row"><div><span>{t('about.years')}</span><p className="mono">{t('about.yearsLabel')}</p></div><div><span aria-hidden="true">_</span><p className="mono">{t('about.areasLabel')}</p></div></div></div>
+          <div className="about-grid"><div className="about-art" data-reveal><div className="art-code" aria-hidden="true"><span>{t('about.badgeTop')}</span><span>{t('about.badgeBottom')}</span></div><p className="mono">{t('about.connection')}</p><div className="stat-row"><div><span>{t('about.years')}</span><p className="mono">{t('about.yearsLabel')}</p></div><div><span>{t('about.areas')}</span><p className="mono">{t('about.areasLabel')}</p></div></div></div>
           <div className="about-copy"><h3 className="reading-statement" aria-label={t('about.lead')}><span aria-hidden="true">{t('about.lead').split(' ').map((word, index) => <span className="reading-word" key={`${word}-${index}`}>{word}{' '}</span>)}</span></h3><p>{t('about.paragraph1')}</p><p>{t('about.paragraph2')}</p><div className="about-facts"><div><p className="eyebrow">{t('about.education')}</p><p>{t('about.degree')}</p><span>{t('about.school')}</span></div><div><p className="eyebrow">{t('about.languages')}</p><p>{t('about.languageList')}</p></div></div><a className="text-link" href={resolvedLanguage === 'en' ? '/joao-victor-fonseca-portfolio-en.pdf' : '/joao-victor-fonseca-portfolio.pdf'} download>{t('about.pdf')}<Download size={17}/></a></div></div>
+          <div id="ai" className="ai-text">
+            <h3>{t('ai.title')}</h3>
+            <div><p>{t('ai.paragraph1')}</p><p>{t('ai.paragraph2')}</p><p className="ai-tools mono"><span>{t('ai.toolsLabel')}</span>{t('ai.tools')}</p></div>
+          </div>
           <div className="skills"><p className="eyebrow">{t('about.stack')}</p>{groups.map(({ title, items: technologies }) => <div className="skill-group" key={title}><h3>{title}</h3><p>{technologies}</p></div>)}</div>
         </section>
-        <section id="contact" className="section contact contact-hub" aria-label={t('contact.channels')}>
-          <div className="contact-hub-heading"><span className="availability mono"><i className="status-dot" />{t('hero.availability')}</span></div>
+        <section id="contact" className="section contact contact-hub">
+          <div className="contact-hub-heading"><h2 data-heading>{t('contact.title')}</h2></div>
           <div className="contact-cards" aria-label={t('contact.channels')}>
             {(['github', 'gmail', 'whatsapp', 'linkedin'] as const).map((channel) => (
               <a className={'contact-card contact-card-' + channel} key={channel} href={contactLinks[channel]} target={channel === 'gmail' ? undefined : '_blank'} rel={channel === 'gmail' ? undefined : 'noreferrer'}>
@@ -127,12 +132,12 @@ function Portfolio() {
               </a>
             ))}
           </div>
-          <div className="contact-hub-bottom"><button className="copy-email" onClick={copyEmail}>{copyStatus === 'copied' ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}{t(copyStatus === 'copied' ? 'contact.copied' : 'contact.copy')}</button><span className="mono">{t('contact.remote')}</span></div>
+          <div className="contact-hub-bottom"><button className="copy-email" onClick={copyEmail}>{copyStatus === 'copied' ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}{t(copyStatus === 'copied' ? 'contact.copied' : 'contact.copy')}</button><span className="mono">{t('contact.location')}</span></div>
           <p className={copyStatus === 'copyError' ? 'copy-status copy-error' : 'copy-status sr-only'} role="status">{copyStatus ? t('contact.' + copyStatus) : ''}</p>
         </section>
 
       </main>
-      <footer className="footer mono"><span>{t('contact.copyright', { year: 2026 })}</span><a href="#home" aria-label={t('contact.top')}><ArrowUp size={18}/></a></footer>
+      <footer className="footer mono"><span suppressHydrationWarning>{t('contact.copyright', { year })}</span><a className="cursor-credit" href="http://www.rw-designer.com/cursor-set/handmickeymd" target="_blank" rel="noreferrer">{t('contact.cursorCredit')}</a><a href="#home" aria-label={t('contact.top')}><ArrowUp size={18}/></a></footer>
       </div>
     </>
   );

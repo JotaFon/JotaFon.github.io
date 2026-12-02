@@ -47,3 +47,6 @@ next-env.d.ts
 
 /tmp/
 *.tsbuildinfo
+
+# Local Python environment for the PDF build
+/.venv/
